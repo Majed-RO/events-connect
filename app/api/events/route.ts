@@ -5,6 +5,9 @@ import { v2 as cloudinary } from 'cloudinary';
 import { safeParseArrayString, sanitizeString } from '@/lib/utils';
 
 export async function POST(req: NextRequest) {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ message: 'Not found' }, { status: 404 });
+  }
 	try {
 		await dbConnect();
 
